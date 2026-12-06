@@ -44,7 +44,8 @@ var GA_ID = '';
 
   // ----- Interruptor Construcción / Fletes -----
   var sw = $('.switch');
-  function modo(m, desplazar) {
+  var hashInicial = location.hash;
+  function modo(m, desplazar, inicial) {
     sw.dataset.modo = m;
     $$('.switch button').forEach(function (b) { b.classList.toggle('on', b.dataset.modo === m); });
     $$('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'panel-' + m); });
@@ -52,7 +53,7 @@ var GA_ID = '';
     revisarRevela();
     if (desplazar) $('#servicios').scrollIntoView({ behavior: reducido ? 'auto' : 'smooth' });
     if (window.gtag) gtag('event', 'ver_' + m);
-    if (history.replaceState) history.replaceState(null, '', m === 'fletes' ? '#fletes' : '#construccion');
+    if (!inicial && history.replaceState) history.replaceState(null, '', m === 'fletes' ? '#fletes' : '#construccion');
   }
   $$('.switch button').forEach(function (b) {
     b.addEventListener('click', function () { modo(b.dataset.modo, false); });
@@ -60,8 +61,8 @@ var GA_ID = '';
   $$('[data-ir]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); modo(b.dataset.ir, true); });
   });
-  modo(location.hash === '#fletes' ? 'fletes' : 'construccion', false);
-  if (location.hash === '#fletes' || location.hash === '#construccion') setTimeout(function () { $('#servicios').scrollIntoView(); }, 50);
+  modo(hashInicial === '#fletes' ? 'fletes' : 'construccion', false, true);
+  if (hashInicial === '#fletes' || hashInicial === '#construccion') setTimeout(function () { $('#servicios').scrollIntoView(); }, 50);
 
   // ----- Aparición al hacer scroll -----
   var obs = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
