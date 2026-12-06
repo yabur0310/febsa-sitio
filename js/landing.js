@@ -1,6 +1,6 @@
 // FEBSA - landing page
 // Para activar Google Analytics, pega aquí el ID de medición (empieza con "G-").
-var GA_ID = '';
+var GA_ID = 'G-DF6GW6ENB1';
 
 (function () {
   var $ = function (s, c) { return (c || document).querySelector(s); };
