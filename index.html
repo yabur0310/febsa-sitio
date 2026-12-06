@@ -3,150 +3,318 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FEBSA Grupo Constructor | Maquinaria pesada, fletes y pavimentación en Mérida</title>
-<meta name="description" content="FEBSA - Grupo Constructor, empresa de construcción e infraestructura en Mérida, Yucatán. Renta de maquinaria pesada, fletes, pavimentación y construcción de carreteras en la península de Yucatán.">
+<title>FEBSA | Maquinaria pesada, construcción y fletes en Mérida, Yucatán</title>
+<meta name="description" content="Terracerías, base hidráulica, pavimento asfáltico, renta de maquinaria pesada y fletes con lowboy, góndola y volquete en Mérida y toda la península de Yucatán.">
+<link rel="canonical" href="https://grupofebsa.mx/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FEBSA | Maquinaria pesada, construcción y fletes">
+<meta property="og:description" content="Construcción y fletes en toda la península de Yucatán.">
+<meta property="og:url" content="https://grupofebsa.mx/">
+<meta property="og:image" content="https://grupofebsa.mx/img/buctzotz-3.jpg">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--negro:#0d0d0d;--gris:#1c1c1c;--amarillo:#F5B301;--blanco:#fff;--texto:#e8e8e8;--suave:#9a9a9a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Public Sans',sans-serif;background:var(--negro);color:var(--texto);line-height:1.6;font-size:17px}
-h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:1.1;color:var(--blanco);letter-spacing:.01em}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.95);border-bottom:2px solid var(--amarillo)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:26px;color:var(--blanco)}
-.logo span{color:var(--amarillo)}
-nav ul{display:flex;gap:22px;list-style:none;font-size:15px;font-weight:500}
-nav a:hover{color:var(--amarillo)}
-.btn{display:inline-block;padding:14px 26px;font-weight:600;border-radius:4px;font-size:16px;border:2px solid var(--amarillo)}
-.btn-y{background:var(--amarillo);color:var(--negro)}
-.btn-y:hover{background:#ffc82e}
-.btn-o{color:var(--blanco)}
-.btn-o:hover{background:var(--amarillo);color:var(--negro)}
-.hero{padding:96px 0 88px;background:linear-gradient(180deg,#141414,#0d0d0d)}
-.hero h1{font-size:clamp(32px,6.5vw,72px)}
-.hero h1 em{font-style:normal;color:var(--amarillo)}
-.hero p{max-width:56ch;margin:22px 0 32px;font-size:19px;color:var(--texto)}
-.hero .acciones{display:flex;gap:14px;flex-wrap:wrap}
-section{padding:80px 0}
-section.alt{background:var(--gris)}
-.eti{font-family:'Oswald',sans-serif;color:var(--amarillo);letter-spacing:.14em;font-size:14px;text-transform:uppercase;margin-bottom:10px}
-h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:34px}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--gris);border:1px solid #2b2b2b;border-top:4px solid var(--amarillo);padding:26px;border-radius:4px}
-section.alt .card{background:var(--negro)}
-.card h3{font-size:22px;margin-bottom:10px}
-.card p{color:var(--texto);font-size:16px}
-.foto{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#1f1f1f,#1f1f1f 12px,#262626 12px,#262626 24px);display:flex;align-items:center;justify-content:center;color:var(--suave);font-size:14px;border-radius:4px;margin-bottom:16px;text-align:center;padding:10px}
-.dato{color:var(--suave);font-size:15px}
-.contacto{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
-.contacto .grande{font-family:'Oswald',sans-serif;font-size:32px;color:var(--blanco);display:block}
-.contacto .grande:hover{color:var(--amarillo)}
-footer{border-top:2px solid var(--amarillo);padding:28px 0;color:var(--suave);font-size:14px}
-@media(max-width:760px){nav ul{display:none}.hero{padding:64px 0}section{padding:56px 0}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
+
 <header>
   <div class="wrap nav">
-    <a href="#inicio" class="logo">FEB<span>SA</span></a>
-    <nav><ul>
+    <a href="#inicio" class="logo" aria-label="FEBSA, ir al inicio"><img src="img/logo-blanco.png" alt="FEBSA"></a>
+    <nav aria-label="Menú principal"><ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#obras">Obras</a></li>
-      <li><a href="#maquinaria">Maquinaria</a></li>
+      <li><a href="#mapa-obras">Mapa</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul></nav>
-    <a class="btn btn-y" href="tel:+529997386208">Llamar</a>
+    <a class="btn btn-y btn-sm btn-llamar" href="tel:+529997386208">Llamar</a>
+    <button class="menu-btn" aria-label="Abrir menú">Menú</button>
   </div>
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <div class="wrap">
-    <p class="eti">Mérida, Yucatán</p>
-    <h1>Construcción e <em>infraestructura</em></h1>
-    <p>Renta de maquinaria pesada, fletes, pavimentación y construcción de carreteras en toda la península de Yucatán.</p>
-    <div class="acciones">
-      <a class="btn btn-y" href="#contacto">Solicitar cotización</a>
-      <a class="btn btn-o" href="#servicios">Ver servicios</a>
+
+<!-- VIDEO DE DRON: se recorre de arriba a abajo mientras haces scroll -->
+<section class="dron" id="inicio" style="padding:0">
+  <div class="dron-pegado">
+    <video class="dron-video" muted loop playsinline autoplay preload="auto" poster="img/dron-poster-vertical.jpg"
+      data-hd="video/dron-vertical-hd.mp4" data-sd="video/dron-vertical.mp4" aria-hidden="true"></video>
+    <div class="dron-capas">
+      <div class="capa">
+        <div class="wrap">
+          <p class="eti">Mérida, Yucatán</p>
+          <h1>Maquinaria pesada y <em>construcción</em></h1>
+          <p class="lead">Terracerías, base hidráulica, pavimento asfáltico, renta de maquinaria y fletes en toda la península de Yucatán.</p>
+          <div class="acciones">
+            <a class="btn btn-y" href="#contacto">Solicitar cotización</a>
+            <a class="btn btn-o" href="https://wa.me/529997386208?text=Hola%2C%20quiero%20cotizar%20con%20FEBSA" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="capa">
+        <div class="wrap">
+          <p class="eti">Del terreno a la carpeta</p>
+          <h2 style="font-size:clamp(36px,6vw,72px);max-width:15ch">Hacemos el proceso <em>completo</em></h2>
+          <p class="lead">Preparamos el terreno, tendemos y compactamos la base, aplicamos el riego de liga y colocamos la carpeta asfáltica con equipo propio.</p>
+        </div>
+      </div>
+      <div class="capa">
+        <div class="wrap">
+          <p class="eti">¿Qué necesitas?</p>
+          <h2 style="font-size:clamp(34px,5vw,60px)">Elige y te mostramos todo</h2>
+          <div class="elige">
+            <a href="#servicios" class="opcion" data-ir="construccion" style="background-image:url('img/buctzotz-3.jpg')">
+              <h3>Construcción</h3>
+              <p>Terracerías, base hidráulica, pavimento asfáltico y renta de maquinaria.</p>
+              <span class="flecha">Ver construcción →</span>
+            </a>
+            <a href="#servicios" class="opcion" data-ir="fletes" style="background-image:url('img/lowboy.jpg')">
+              <h3>Fletes</h3>
+              <p>Traslado de maquinaria en lowboy y acarreo de material en góndola y volquete.</p>
+              <span class="flecha">Ver fletes →</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
+    <div class="progreso" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="baja" aria-hidden="true">Desliza ↓</span>
   </div>
 </section>
 
-<section id="servicios" class="alt">
+<!-- INTERRUPTOR CONSTRUCCIÓN / FLETES -->
+<div class="switch-bar">
   <div class="wrap">
-    <p class="eti">Qué hacemos</p>
-    <h2>Servicios</h2>
-    <div class="grid">
-      <div class="card"><h3>Renta de maquinaria pesada</h3><p>Maquinaria para tu obra en la península de Yucatán.</p></div>
-      <div class="card"><h3>Fletes</h3><p>Transporte de material y carga.</p></div>
-      <div class="card"><h3>Pavimentación</h3><p>Pavimentación de calles y caminos.</p></div>
-      <div class="card"><h3>Construcción de carreteras</h3><p>Construcción de carreteras.</p></div>
+    <div class="switch" data-modo="construccion" role="tablist" aria-label="Elige el tipo de servicio">
+      <span class="pastilla"></span>
+      <button data-modo="construccion" role="tab">Construcción</button>
+      <button data-modo="fletes" role="tab">Fletes</button>
     </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+
+    <!-- ===== PANEL CONSTRUCCIÓN ===== -->
+    <div class="panel" id="panel-construccion">
+      <p class="eti revela">Construcción</p>
+      <h2 class="revela">Servicios de construcción</h2>
+      <p class="intro revela">Hacemos la obra completa o la parte que necesites, con nuestra propia maquinaria.</p>
+      <div class="grid">
+        <div class="card revela"><div class="marco"><img src="img/motoconformadora.jpg" alt="Terracerías con motoconformadora" loading="lazy"></div><div class="cuerpo"><h3>Terracerías y base hidráulica</h3><p>Nivelación, tendido y compactación de terracerías y base hidráulica, la capa que sostiene el pavimento.</p></div></div>
+        <div class="card revela"><div class="marco"><img src="img/buctzotz-3.jpg" alt="Colocación de carpeta asfáltica" loading="lazy"></div><div class="cuerpo"><h3>Pavimento asfáltico</h3><p>Carpeta asfáltica en calles, caminos y vialidades, desde el riego de liga hasta la compactación final.</p></div></div>
+        <div class="card revela"><div class="marco"><img src="img/excavadora-2.jpg" alt="Excavadora de FEBSA" loading="lazy"></div><div class="cuerpo"><h3>Renta de maquinaria pesada</h3><p>Excavadora, motoconformadoras, rodillos vibratorios, tractor, retroexcavadora y cargador frontal para tu obra.</p></div></div>
+      </div>
+
+      <div style="margin-top:90px">
+        <p class="eti revela">Cómo lo hacemos</p>
+        <h2 class="revela">El proceso de una calle</h2>
+        <div class="pasos">
+          <div class="paso"><h3>Terracería</h3><p>Limpiamos, nivelamos y conformamos el terreno.</p></div>
+          <div class="paso"><h3>Base hidráulica</h3><p>Tendemos y compactamos la base con pipa y rodillo.</p></div>
+          <div class="paso"><h3>Riego de liga</h3><p>La petrolizadora aplica el riego que une la base con la carpeta.</p></div>
+          <div class="paso"><h3>Carpeta asfáltica</h3><p>Colocamos la mezcla asfáltica.</p></div>
+          <div class="paso"><h3>Compactación</h3><p>Compactamos hasta dejar la calle terminada.</p></div>
+        </div>
+      </div>
+
+      <div style="margin-top:90px" class="carrusel">
+        <div class="encabezado-fila">
+          <div><p class="eti revela">Equipo propio</p><h2 class="revela">Maquinaria en existencia</h2></div>
+          <div class="flechas"><button class="ant" aria-label="Anterior">←</button><button class="sig" aria-label="Siguiente">→</button></div>
+        </div>
+        <div class="pista">
+          <div class="card"><div class="marco"><img src="img/excavadora.jpg" alt="Excavadora" loading="lazy"></div><div class="cuerpo"><h3>Excavadora</h3><p>Excavación, carga y movimiento de tierra.</p></div></div>
+          <div class="card"><div class="marco"><img src="img/motoconformadora-2.jpg" alt="Motoconformadora" loading="lazy"></div><div class="cuerpo"><h3>Motoconformadoras</h3><p>Nivelan y conforman terracerías y base.</p></div></div>
+          <div class="card"><div class="marco"><img src="img/rodillo.jpg" alt="Rodillo vibratorio" loading="lazy"></div><div class="cuerpo"><h3>Rodillos vibratorios</h3><p>Compactan terracerías, base y carpeta.</p></div></div>
+          <div class="card"><div class="marco"><img src="img/petrolizadora.jpg" alt="Petrolizadora" loading="lazy"></div><div class="cuerpo"><h3>Petrolizadora</h3><p>Riego de impregnación y de liga.</p></div></div>
+          <div class="card"><div class="marco"><img src="img/pipa.jpg" alt="Pipa de agua" loading="lazy"></div><div class="cuerpo"><h3>Pipa de agua</h3><p>Humedece terracerías y base al compactar.</p></div></div>
+          <div class="card"><div class="marco"><div class="sin-foto">Foto próximamente</div></div><div class="cuerpo"><h3>Tractor</h3><p>Desmonte, empuje y movimiento de tierra.</p></div></div>
+          <div class="card"><div class="marco"><div class="sin-foto">Foto próximamente</div></div><div class="cuerpo"><h3>Retroexcavadora</h3><p>Excavaciones, zanjas y carga de material.</p></div></div>
+          <div class="card"><div class="marco"><div class="sin-foto">Foto próximamente</div></div><div class="cuerpo"><h3>Cargador frontal</h3><p>Carga y movimiento de material en obra.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL FLETES ===== -->
+    <div class="panel" id="panel-fletes">
+      <div class="fletes-hero">
+        <div>
+          <p class="eti revela">Fletes</p>
+          <h2 class="revela">Movemos tu maquinaria y tu material</h2>
+          <p class="revela">Trasladamos maquinaria pesada en lowboy y acarreamos material a granel y agregados en góndola y volquete. Atendemos obras en toda la península de Yucatán.</p>
+          <div class="chips revela"><span class="chip">Lowboy</span><span class="chip">Góndola</span><span class="chip">Volquete</span><span class="chip">Pipa de agua</span><span class="chip">Tractocamiones</span></div>
+          <div class="acciones revela">
+            <a class="btn btn-y" href="https://wa.me/529997386208?text=Hola%2C%20quiero%20cotizar%20un%20flete" target="_blank" rel="noopener">Cotizar un flete por WhatsApp</a>
+            <a class="btn btn-o" href="tel:+529997386208">Llamar</a>
+          </div>
+        </div>
+        <img class="revela" src="img/tractocamion.jpg" alt="Tractocamión de FEBSA con lowboy" loading="lazy">
+      </div>
+
+      <div style="margin-top:90px">
+        <p class="eti revela">Unidades</p>
+        <h2 class="revela">Qué podemos mover</h2>
+        <div class="grid">
+          <div class="card revela"><div class="marco"><img src="img/lowboy.jpg" alt="Lowboy" loading="lazy"></div><div class="cuerpo"><h3>Lowboy</h3><p>Plataforma baja para trasladar maquinaria pesada de una obra a otra.</p></div></div>
+          <div class="card revela"><div class="marco"><div class="sin-foto">Foto próximamente</div></div><div class="cuerpo"><h3>Góndola</h3><p>Transporte de material a granel como piedra y agregados.</p></div></div>
+          <div class="card revela"><div class="marco"><img src="img/volquete.jpg" alt="Volquete" loading="lazy"></div><div class="cuerpo"><h3>Volquete</h3><p>Acarreo de tierra, material y agregados a tu obra.</p></div></div>
+          <div class="card revela"><div class="marco"><img src="img/pipa.jpg" alt="Pipa de agua" loading="lazy"></div><div class="cuerpo"><h3>Pipa de agua</h3><p>Suministro de agua para compactación y obra.</p></div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:90px" class="cotiza revela">
+        <p class="eti">Cómo cotizar un flete</p>
+        <h2 style="font-size:clamp(28px,4vw,40px)">Mándanos estos 4 datos</h2>
+        <div class="pasos">
+          <div class="paso"><h3>Qué vas a mover</h3><p>Máquina o tipo de material y cantidad aproximada.</p></div>
+          <div class="paso"><h3>Origen</h3><p>Dónde lo recogemos.</p></div>
+          <div class="paso"><h3>Destino</h3><p>A dónde lo llevamos.</p></div>
+          <div class="paso"><h3>Fecha</h3><p>Cuándo lo necesitas.</p></div>
+        </div>
+        <p style="margin-top:24px"><a class="btn btn-y" href="https://wa.me/529997386208?text=Hola%2C%20quiero%20cotizar%20un%20flete.%0AQu%C3%A9%20voy%20a%20mover%3A%20%0AOrigen%3A%20%0ADestino%3A%20%0AFecha%3A%20" target="_blank" rel="noopener">Enviar datos por WhatsApp</a></p>
+      </div>
+    </div>
+
   </div>
 </section>
 
+<!-- FRANJA CON IMAGEN FIJA -->
+<section class="fija" aria-hidden="true">
+  <div class="fondo" style="background-image:url('img/buctzotz-1.jpg')"></div>
+  <div class="wrap">
+    <p class="eti">FEBSA</p>
+    <h2 data-solo="construccion">Calles y caminos <em>terminados</em> en toda la península</h2>
+    <h2 data-solo="fletes" hidden>Tu maquinaria, <em>donde</em> la necesites</h2>
+  </div>
+</section>
+
+<!-- OBRAS -->
 <section id="obras">
   <div class="wrap">
-    <p class="eti">Trabajo en campo</p>
-    <h2>Obras realizadas</h2>
-    <div class="grid">
-      <div class="card"><div class="foto">Foto de obra próximamente</div><h3>Obra por agregar</h3><p class="dato">Ubicación y año por definir</p></div>
-      <div class="card"><div class="foto">Foto de obra próximamente</div><h3>Obra por agregar</h3><p class="dato">Ubicación y año por definir</p></div>
-      <div class="card"><div class="foto">Foto de obra próximamente</div><h3>Obra por agregar</h3><p class="dato">Ubicación y año por definir</p></div>
+    <div class="carrusel">
+      <div class="encabezado-fila">
+        <div><p class="eti revela">Trabajo en campo</p><h2 class="revela">Obras realizadas</h2></div>
+        <div class="flechas"><button class="ant" aria-label="Anterior">←</button><button class="sig" aria-label="Siguiente">→</button></div>
+      </div>
+      <p class="intro revela" style="margin-bottom:24px">Desliza para ver más y toca una obra para abrir sus fotos.</p>
+      <div class="pista">
+        <div class="card obra-card" data-titulo="Carpeta asfáltica en Buctzotz" data-galeria="img/buctzotz-1.jpg,img/buctzotz-3.jpg,img/buctzotz-2.jpg"><div class="marco"><img src="img/buctzotz-1.jpg" alt="Carpeta asfáltica en Buctzotz" loading="lazy"></div><div class="cuerpo"><h3>Carpeta asfáltica en Buctzotz</h3><p class="meta">Buctzotz, Yucatán · Junio 2025</p><span class="ver">Ver fotos →</span></div></div>
+        <div class="card obra-card" data-titulo="Calle residencial" data-galeria="img/calle-antes.jpg,img/calle-proceso.jpg,img/calle-rodillo.jpg,img/calle-despues.jpg"><div class="marco"><img src="img/calle-despues.jpg" alt="Calle residencial terminada" loading="lazy"></div><div class="cuerpo"><h3>Calle residencial</h3><p class="meta">Yucatán · Enero 2025</p><span class="ver">Ver fotos →</span></div></div>
+        <div class="card obra-card" data-titulo="Pavimentación de calles" data-galeria="img/riego-liga.jpg,img/obra-jul-2.jpg,img/obra-jul-1.jpg,img/obra-jul-4.jpg,img/obra-jul-3.jpg,img/petrolizadora.jpg"><div class="marco"><img src="img/obra-jul-4.jpg" alt="Pavimentación de calles" loading="lazy"></div><div class="cuerpo"><h3>Pavimentación de calles</h3><p class="meta">Yucatán · Julio 2025</p><span class="ver">Ver fotos →</span></div></div>
+        <div class="card obra-card" data-titulo="Terracerías en Kopomá" data-galeria="img/kopoma-1.jpg,img/motoconformadora-2.jpg"><div class="marco"><img src="img/kopoma-1.jpg" alt="Terracerías en Kopomá" loading="lazy"></div><div class="cuerpo"><h3>Terracerías en Kopomá</h3><p class="meta">Kopomá, Yucatán · Junio 2025</p><span class="ver">Ver fotos →</span></div></div>
+        <div class="card obra-card" data-titulo="Vialidad con camellón" data-galeria="img/pipa-obra.jpg,img/motoconformadora.jpg,img/rodillo.jpg"><div class="marco"><img src="img/motoconformadora.jpg" alt="Vialidad con camellón" loading="lazy"></div><div class="cuerpo"><h3>Vialidad con camellón</h3><p class="meta">Yucatán · Febrero 2025</p><span class="ver">Ver fotos →</span></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:80px">
+      <p class="eti revela" style="text-align:center">Antes y después</p>
+      <h2 class="revela" style="text-align:center">Arrastra para comparar</h2>
+      <div class="ad revela">
+        <img src="img/calle-antes.jpg" alt="Calle antes de la carpeta asfáltica">
+        <img class="despues" src="img/calle-despues.jpg" alt="Calle con carpeta asfáltica terminada">
+        <span class="tag a">Antes</span><span class="tag d">Después</span>
+        <span class="linea"></span><span class="manija">↔</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </div>
     </div>
   </div>
 </section>
 
-<section id="maquinaria" class="alt">
+<!-- MAPA -->
+<section id="mapa-obras" class="alt" style="background:var(--gris)">
   <div class="wrap">
-    <p class="eti">Equipo disponible</p>
-    <h2>Maquinaria</h2>
-    <div class="grid">
-      <div class="card"><div class="foto">Foto próximamente</div><h3>Equipo por confirmar</h3><p class="dato">Tipo, marca y capacidad por definir</p></div>
-      <div class="card"><div class="foto">Foto próximamente</div><h3>Equipo por confirmar</h3><p class="dato">Tipo, marca y capacidad por definir</p></div>
-      <div class="card"><div class="foto">Foto próximamente</div><h3>Equipo por confirmar</h3><p class="dato">Tipo, marca y capacidad por definir</p></div>
-    </div>
+    <p class="eti revela">Dónde trabajamos</p>
+    <h2 class="revela">Mapa de obras</h2>
+    <p class="intro revela">Toca un punto para ver la obra. El punto negro es nuestra base en Mérida, desde donde atendemos toda la península de Yucatán.</p>
+    <div id="mapa" class="revela"></div>
+    <p class="leyenda">Ubicación tomada del GPS de las fotos de cada obra.</p>
   </div>
 </section>
 
+<!-- FRANJA CON IMAGEN FIJA 2 -->
+<section class="fija" aria-hidden="true" style="min-height:60vh">
+  <div class="fondo" style="background-image:url('img/excavadora-2.jpg')"></div>
+  <div class="wrap">
+    <h2>Equipo <em>propio</em>, atención directa</h2>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
 <section id="nosotros">
   <div class="wrap">
-    <p class="eti">Quiénes somos</p>
-    <h2>Nosotros</h2>
-    <p style="max-width:62ch">FEBSA - Grupo Constructor es una empresa de construcción e infraestructura en Mérida, Yucatán. Atendemos proyectos de renta de maquinaria pesada, fletes, pavimentación y construcción de carreteras en la península de Yucatán.</p>
-  </div>
-</section>
-
-<section id="contacto" class="alt">
-  <div class="wrap">
-    <p class="eti">Hablemos</p>
-    <h2>Contacto y cotización</h2>
-    <div class="contacto">
-      <div>
-        <p style="margin-bottom:20px;max-width:46ch">Llámanos o escríbenos para platicar tu proyecto y recibir una cotización.</p>
-        <a class="grande" href="tel:+529997386208">999 738 6208</a>
-        <a class="grande" href="tel:+529992493404">999 249 3404</a>
-        <p style="margin-top:16px"><a href="mailto:grupofebsamerida@gmail.com" style="color:var(--amarillo)">grupofebsamerida@gmail.com</a></p>
-      </div>
-      <div>
-        <a class="btn btn-y" href="tel:+529997386208" style="margin-bottom:12px;display:block;text-align:center">Llamar ahora</a>
-        <a class="btn btn-o" href="mailto:grupofebsamerida@gmail.com?subject=Solicitud%20de%20cotizaci%C3%B3n" style="display:block;text-align:center">Enviar correo</a>
-        <!-- PENDIENTE: botón de WhatsApp. Cuando se confirme el número, agregar:
-        <a class="btn btn-y" href="https://wa.me/52NUMERO?text=Hola%2C%20quiero%20cotizar...">WhatsApp</a> -->
-      </div>
+    <p class="eti revela">Quiénes somos</p>
+    <h2 class="revela">FEBSA del Sureste</h2>
+    <p class="intro revela">Somos una empresa de maquinaria pesada y construcción con base en Mérida, Yucatán. Hacemos terracerías, base hidráulica y pavimento asfáltico, rentamos maquinaria y damos servicio de fletes en toda la península.</p>
+    <div class="grid">
+      <div class="card revela"><div class="cuerpo"><h3>Equipo propio</h3><p>Trabajamos con nuestra propia maquinaria y tractocamiones.</p></div></div>
+      <div class="card revela"><div class="cuerpo"><h3>Del terreno a la carpeta</h3><p>Hacemos el proceso completo o solo la parte que necesites.</p></div></div>
+      <div class="card revela"><div class="cuerpo"><h3>Toda la península</h3><p>Llevamos el equipo a tu obra en Yucatán y el resto de la península.</p></div></div>
     </div>
   </div>
 </section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background:var(--gris)">
+  <div class="wrap contacto">
+    <div>
+      <p class="eti revela">Hablemos</p>
+      <h2 class="revela">Contacto y cotización</h2>
+      <a class="grande" href="tel:+529997386208">999 738 6208</a>
+      <a class="grande" href="tel:+529992493404">999 249 3404</a>
+      <h3>WhatsApp</h3><p>999 738 6208</p>
+      <h3>Correo</h3><p><a href="mailto:grupofebsamerida@gmail.com">grupofebsamerida@gmail.com</a></p>
+      <h3>Ubicación</h3><p>Carretera Mérida-Cancún, Mérida, Yucatán, C.P. 97165</p>
+      <p style="margin-top:12px"><a class="btn btn-o btn-sm" href="https://maps.app.goo.gl/ofqAHfX8Dz2imJw88" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+    </div>
+    <div class="botones revela">
+      <a class="btn btn-y" href="https://wa.me/529997386208?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20de%20construcci%C3%B3n" target="_blank" rel="noopener">Cotizar construcción por WhatsApp</a>
+      <a class="btn btn-y" href="https://wa.me/529997386208?text=Hola%2C%20quiero%20cotizar%20un%20flete" target="_blank" rel="noopener">Cotizar flete por WhatsApp</a>
+      <a class="btn btn-o" href="tel:+529997386208">Llamar ahora</a>
+      <a class="btn btn-o" href="mailto:grupofebsamerida@gmail.com?subject=Solicitud%20de%20cotizaci%C3%B3n">Enviar correo</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:44px">
+    <div class="gmapa revela">
+      <iframe title="Ubicación de GRUPO FEBSA en Google Maps" src="https://www.google.com/maps?q=GRUPO+FEBSA&amp;ll=20.9437595,-89.5513022&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="wrap">FEBSA - Grupo Constructor · Mérida, Yucatán, México</div>
+  <div class="wrap pie">
+    <img src="img/logo-blanco.png" alt="FEBSA">
+    <span>© <span id="anio">2026</span> FEBSA del Sureste S.A. de C.V. · Mérida, Yucatán</span>
+    <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
+  </div>
 </footer>
+
+<div class="lb" role="dialog" aria-label="Fotos de la obra">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <button class="ant" aria-label="Foto anterior">←</button>
+  <img src="" alt="Foto de la obra">
+  <button class="sig" aria-label="Foto siguiente">→</button>
+  <p class="titulo"></p>
+</div>
+
+<div class="cookies" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio y mejorarlo. Puedes aceptarlas o rechazarlas. Más información en el <a href="aviso-de-privacidad.html">aviso de privacidad</a>.</p>
+  <div class="acciones">
+    <button class="btn btn-o btn-sm" data-cookies="no">Rechazar</button>
+    <button class="btn btn-y btn-sm" data-cookies="si">Aceptar</button>
+  </div>
+</div>
+
+<a class="wa-flotante" href="https://wa.me/529997386208?text=Hola%2C%20quiero%20cotizar%20con%20FEBSA" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.8 10.7 10.6S21.9 26.2 16 26.2zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4.1.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/landing.js"></script>
 </body>
 </html>
