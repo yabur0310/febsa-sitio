@@ -55,6 +55,7 @@ var GA_ID = 'G-DF6GW6ENB1';
   var sw = $('.switch');
   var hashInicial = location.hash;
   function modo(m, desplazar, inicial) {
+    if (!sw) { revisarRevela(); return; }
     sw.dataset.modo = m;
     $$('.switch button').forEach(function (b) { b.classList.toggle('on', b.dataset.modo === m); });
     $$('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'panel-' + m); });
@@ -182,7 +183,7 @@ var GA_ID = 'G-DF6GW6ENB1';
     var a = e.target.closest('a'); if (!a || !window.gtag) return;
     var h = a.getAttribute('href') || '';
     var t = h.indexOf('tel:') === 0 ? 'llamada' : h.indexOf('mailto:') === 0 ? 'correo' : h.indexOf('wa.me') > -1 ? 'whatsapp' : null;
-    if (t) gtag('event', 'contacto_' + t, { modo: sw.dataset.modo, enlace: h });
+    if (t) gtag('event', 'contacto_' + t, { modo: sw ? sw.dataset.modo : location.pathname, enlace: h });
   });
   var aviso = $('.cookies'), dec = leer();
   if (dec === 'si') cargarGA();
