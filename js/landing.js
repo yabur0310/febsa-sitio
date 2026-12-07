@@ -20,9 +20,18 @@ var GA_ID = 'G-DF6GW6ENB1';
   var dron = $('.dron'), pegado = $('.dron-pegado'), video = $('.dron-video');
   var capas = $$('.capa'), marcas = $$('.progreso span');
   if (video) {
-    video.src = window.innerWidth > 900 ? video.dataset.hd : video.dataset.sd;
-    var p = video.play(); if (p && p.catch) p.catch(function () {});
+    // El video se carga hasta que la página ya se mostró, para que el texto aparezca rápido en celular.
+    // Si el usuario tiene activado el ahorro de datos, se queda solo la imagen fija.
+    var ahorro = navigator.connection && navigator.connection.saveData;
+    var cargarVideo = function () {
+      if (ahorro) return;
+      video.src = window.innerWidth > 900 ? video.dataset.hd : video.dataset.sd;
+      video.preload = 'auto';
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+    };
     video.addEventListener('loadedmetadata', dronScroll);
+    if (document.readyState === 'complete') setTimeout(cargarVideo, 300);
+    else window.addEventListener('load', function () { setTimeout(cargarVideo, 300); });
   }
   function dronScroll() {
     if (!dron) return;
